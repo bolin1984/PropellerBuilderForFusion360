@@ -1,0 +1,79 @@
+<!doctype html>
+<html><meta charset="utf-8">
+<style>
+  * { box-sizing:border-box; }
+  body { margin:0; width:1080px; height:470px; background:#0f1216; font-family:"Microsoft YaHei","Segoe UI",sans-serif; }
+  .win { position:absolute; left:12px; top:12px; width:1056px; height:420px; background:#2b3038; border:1px solid #444c58;
+         border-radius:7px; overflow:hidden; box-shadow:0 14px 34px rgba(0,0,0,.6); }
+  .title { height:40px; background:#1f242b; display:flex; align-items:center; gap:8px; padding:0 12px; color:#eef1f5;
+           font-size:14px; border-bottom:1px solid #3a414c; }
+  .title .x { margin-left:auto; color:#aab2bf; font-size:15px; }
+  .body { display:flex; height:380px; }
+  /* 左侧过滤栏 */
+  .side { width:196px; padding:12px 12px 0 14px; border-right:1px solid #3a414c; font-size:13px; color:#c8cfd9; }
+  .search { height:30px; background:#20252c; border:1px solid #56606e; border-radius:4px; display:flex; align-items:center;
+            padding:0 8px; gap:6px; color:#fff; margin-bottom:14px; font-size:13px; }
+  .grp { color:#8d97a6; margin:12px 0 6px 0; font-size:12px; border-top:1px solid #3a414c; padding-top:10px; }
+  .grp.first { border-top:none; padding-top:0; margin-top:0; }
+  .li { height:26px; display:flex; align-items:center; gap:6px; color:#c8cfd9; }
+  .li.on { color:#fff; font-weight:700; }
+  .ck { width:13px; height:13px; border:1px solid #6b7686; border-radius:2px; display:inline-block; }
+  /* 主表 */
+  .main { flex:1; padding:12px 14px 0 14px; }
+  .thead { display:flex; height:30px; align-items:center; color:#aeb6c2; font-size:13px; border-bottom:1px solid #3f4753; padding:0 6px; }
+  .c1 { width:250px; } .c2 { width:120px; text-align:center; } .c3 { width:150px; text-align:center; } .c4 { width:80px; }
+  .row { display:flex; height:44px; align-items:center; font-size:14px; color:#eef1f5; padding:0 6px; border-bottom:1px solid #363d48; position:relative; }
+  .row.on { background:#1d4e74; }
+  .play { display:flex; justify-content:center; align-items:center; }
+  .tri { width:0; height:0; border-top:8px solid transparent; border-bottom:8px solid transparent; border-left:14px solid #3aa9ff;
+         filter:drop-shadow(0 0 4px rgba(58,169,255,.7)); }
+  .box { width:15px; height:15px; border:1px solid #77818f; border-radius:3px; display:inline-block; }
+  .box2 { position:absolute; border:3px solid #ffc53d; border-radius:7px; box-shadow:0 0 0 2px rgba(0,0,0,.5), 0 0 14px rgba(255,197,61,.6); }
+  .badge { position:absolute; width:24px; height:24px; border-radius:50%; background:#ffc53d; color:#1a1a1a; font-weight:700;
+           font-size:14px; line-height:24px; text-align:center; z-index:5; box-shadow:0 0 0 2px #2b3038, 0 2px 8px rgba(0,0,0,.6); }
+  .close { position:absolute; right:16px; bottom:12px; height:32px; padding:0 22px; background:#0f7fc4; color:#fff; border-radius:4px;
+           font-size:14px; display:flex; align-items:center; }
+  /* 右侧说明卡 */
+  .card { position:absolute; left:706px; top:150px; width:318px; background:#171b21; border:1px solid #ffc53d; border-radius:9px;
+          padding:12px 15px; box-shadow:0 10px 26px rgba(0,0,0,.6); z-index:6; }
+  .card h4 { margin:0 0 6px 0; font-size:15px; color:#ffc53d; }
+  .card p { margin:5px 0; font-size:13.5px; line-height:21px; color:#e6e9ee; }
+  .card .y { color:#ffd666; font-weight:700; }
+  .foot { position:absolute; left:12px; top:440px; font-size:13px; color:#8d97a6; }
+</style>
+<div class="win">
+  <div class="title"><span style="color:#5fc3ff; font-weight:700;">≡</span> 脚本和附加模块 <span class="x">✕</span></div>
+  <div class="body">
+    <div class="side">
+      <div class="search"><span>🔍</span><span>propeller</span></div>
+      <div class="grp first">浏览</div>
+      <div class="li on"><span class="ck" style="background:#3aa9ff; border-color:#3aa9ff;"></span>我的脚本</div>
+      <div class="li">全部脚本和附加模块</div>
+      <div class="grp">来源</div>
+      <div class="li"><span class="ck"></span>由我创建</div>
+      <div class="li"><span class="ck"></span>从设备</div>
+    </div>
+    <div class="main">
+      <div class="thead"><div class="c1">名称</div><div class="c2">运行</div><div class="c3">启动时运行</div><div class="c4">版本</div></div>
+      <div class="row on">
+        <div class="c1">PropellerBuilder</div>
+        <div class="c2 play"><div class="tri"></div></div>
+        <div class="c3"><span class="box"></span></div>
+        <div class="c4">1.0.0</div>
+        <div class="box2" style="left:298px; top:6px; width:36px; height:30px;"></div>
+        <div class="badge" style="left:338px; top:-16px;">7</div>
+      </div>
+    </div>
+  </div>
+  <div class="box2" style="left:212px; top:77px; width:256px; height:38px;"></div>
+  <div class="badge" style="left:452px; top:68px;">6</div>
+  <div class="close">关闭</div>
+  <div class="card">
+    <h4>选中脚本 → 点 ▶ 运行</h4>
+    <p><span class="y">6</span> 列表里点选 <b>PropellerBuilder</b>（在「我的脚本」分类下）</p>
+    <p><span class="y">7</span> 点它这一行「运行」列的蓝色 <b>▶</b>，脚本立即开始跑，几秒后自动建出新文档与模型</p>
+    <p style="color:#9aa3b2;">没搜到就清空搜索框 / 确认上一步选对了文件夹。</p>
+  </div>
+</div>
+<div class="foot">示意图：界面按 Fusion「脚本和附加模块」窗口样式绘制，实际布局以你本机版本为准；蓝色 ▶ 就是运行按钮。</div>
+</html>

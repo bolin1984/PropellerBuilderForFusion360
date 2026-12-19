@@ -1,0 +1,90 @@
+<!doctype html>
+<html><meta charset="utf-8">
+<style>
+  * { box-sizing:border-box; }
+  body { margin:0; width:1080px; height:610px; background:#0f1216; font-family:"Microsoft YaHei","Segoe UI",sans-serif; }
+  .stage { display:flex; gap:18px; padding:16px 16px 0 16px; }
+  /* ---------- 文件夹选择窗（Windows 浅色，示意） ---------- */
+  .win { width:742px; height:556px; background:#f3f3f3; border-radius:9px; border:1px solid #cfcfcf; overflow:hidden;
+         box-shadow:0 14px 34px rgba(0,0,0,.55); position:relative; color:#1b1b1b; }
+  .title { height:44px; display:flex; align-items:center; padding:0 16px; font-size:14px; color:#1b1b1b; }
+  .title .x { margin-left:auto; font-size:16px; color:#444; }
+  .nav { display:flex; align-items:center; gap:8px; padding:2px 14px 8px 14px; }
+  .arrowb { color:#555; font-size:15px; }
+  .addr { flex:1; height:32px; background:#ffffff; border:1px solid #d6d6d6; border-radius:5px; display:flex;
+          align-items:center; padding:0 10px; font-size:13px; color:#1b1b1b; white-space:nowrap; overflow:hidden; }
+  .addr .sep { color:#999; margin:0 5px; }
+  .search { width:150px; height:32px; background:#ffffff; border:1px solid #d6d6d6; border-radius:5px; font-size:13px;
+            color:#9a9a9a; display:flex; align-items:center; padding:0 10px; }
+  .list { margin:0 14px; background:#ffffff; border:1px solid #e2e2e2; border-radius:6px; height:352px; padding:8px 0; }
+  .frow { display:flex; align-items:center; gap:12px; height:46px; padding:0 16px; font-size:14px; }
+  .frow .fi { width:26px; height:26px; border-radius:4px; background:#e8f1fb; color:#2b6cb0; display:flex;
+              align-items:center; justify-content:center; font-size:12px; font-weight:700; }
+  .frow .meta { margin-left:auto; color:#777; font-size:12px; }
+  .frow.hl { background:#e5f1fb; }
+  .bottom { display:flex; align-items:center; gap:10px; padding:12px 14px 0 14px; background:#f3f3f3; }
+  .lbl { font-size:13px; color:#222; }
+  .combo { flex:1; height:32px; background:#fff; border:1px solid #cfcfcf; border-radius:5px; display:flex;
+           align-items:center; padding:0 10px; font-size:13px; }
+  .combo .caret { margin-left:auto; color:#666; }
+  .btn { height:32px; padding:0 18px; border-radius:5px; font-size:13px; display:flex; align-items:center; }
+  .btn.pri { background:#0067c0; color:#fff; font-weight:600; }
+  .btn.sec { background:#fff; border:1px solid #cfcfcf; color:#222; }
+  /* ---------- 标注 ---------- */
+  .box { position:absolute; border:3px solid #ffb300; border-radius:7px; box-shadow:0 0 0 2px rgba(0,0,0,.25), 0 0 14px rgba(255,179,0,.65); }
+  .badge { width:24px; height:24px; border-radius:50%; background:#ffc53d; color:#1a1a1a; font-weight:700; font-size:14px;
+           line-height:24px; text-align:center; box-shadow:0 1px 5px rgba(0,0,0,.45); }
+  /* ---------- 右侧说明 ---------- */
+  .side { flex:1; padding-top:6px; }
+  .side h3 { margin:0 0 10px 0; font-size:16px; color:#ffc53d; }
+  .side .k { color:#ffd666; font-weight:700; }
+  .side p { margin:0 0 10px 0; color:#e6e9ee; font-size:14px; line-height:23px; }
+  .side ul { margin:0; padding-left:18px; color:#e6e9ee; font-size:14px; line-height:23px; }
+  .side li { margin-bottom:9px; }
+  .side .warn { color:#ff9c9c; }
+  .foot { padding:10px 18px; font-size:13px; color:#8d97a6; }
+</style>
+<div class="stage">
+  <div class="win">
+    <div class="title">选择文件夹<span class="x">✕</span></div>
+    <div class="nav">
+      <span class="arrowb">←</span><span class="arrowb">→</span><span class="arrowb">↑</span>
+      <div class="addr">
+        <span style="color:#777;">… ›</span><span style="margin:0 4px;">Autodesk Fusion 360</span><span class="sep">›</span>
+        <span>MyScripts</span><span class="sep">›</span><span>ManuallyInstalled</span><span class="sep">›</span>
+        <b>PropellerBuilder</b>
+      </div>
+      <div class="search">搜索 PropellerBuilder</div>
+    </div>
+    <div class="list">
+      <div class="frow"><span class="fi">PY</span><span>PropellerBuilder.py</span><span class="meta">PY 文件</span></div>
+      <div class="frow hl"><span class="fi">JS</span><span>PropellerBuilder.manifest</span><span class="meta">MANIFEST 文件</span></div>
+      <div class="frow"><span class="fi">CSV</span><span>propeller_params.csv</span><span class="meta">CSV 文件</span></div>
+    </div>
+    <div class="bottom">
+      <span class="lbl">文件夹(F):</span>
+      <div class="combo"><span>PropellerBuilder</span><span class="caret">▾</span></div>
+      <div style="position:relative;">
+        <div class="btn pri">选择文件夹</div>
+        <div class="box" style="left:-5px; top:-5px; right:-5px; bottom:-5px;"></div>
+        <div class="badge" style="position:absolute; right:-16px; top:-20px;">5</div>
+      </div>
+      <div class="btn sec">取消</div>
+    </div>
+    <!-- ④ 指向文件列表 -->
+    <div class="box" style="left:10px; top:112px; width:718px; height:150px; border-color:#ffc53d;"></div>
+    <div class="badge" style="position:absolute; left:24px; top:82px;">4</div>
+  </div>
+
+  <div class="side">
+    <h3>选的是「文件夹」，不是文件</h3>
+    <ul>
+      <li><span class="k">④</span> 进到放脚本的那一层文件夹，里面应当同时有 <b>PropellerBuilder.py</b>、<b>PropellerBuilder.manifest</b>（参数表 <b>propeller_params.csv</b> 也放这里，脚本按相对路径读它）。</li>
+      <li><span class="k">⑤</span> 确认后直接点右下角 <b>「选择文件夹」</b>。</li>
+      <li>不要双击进 .py 文件，也不要选中某个文件——Fusion 只认文件夹。</li>
+      <li class="warn">若之后报「脚本不正确」：九成是这一层缺了同名的 .manifest，或缺 .py，把两个文件补齐再重选一次。</li>
+    </ul>
+  </div>
+</div>
+<div class="foot">示意图：路径仅作示例，选你自己的 PropellerBuilder 文件夹即可；窗口样式因系统版本略有差异，认准「选择文件夹」和里面成对的 .py / .manifest。</div>
+</html>

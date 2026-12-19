@@ -1,0 +1,38 @@
+<!doctype html>
+<html><meta charset="utf-8">
+<style>
+  * { box-sizing:border-box; }
+  body { margin:0; width:1080px; height:400px; background:#1b1f26; font-family:"Microsoft YaHei","Segoe UI",sans-serif; position:relative; overflow:hidden; }
+  .bg { position:absolute; inset:0; background:radial-gradient(1200px 500px at 30% 20%, #2a3039 0%, #191d23 75%); }
+  .win { position:absolute; left:206px; top:52px; width:650px; background:#2e333c; border:1px solid #4a5361; border-radius:8px;
+         box-shadow:0 24px 60px rgba(0,0,0,.7); overflow:hidden; }
+  .t { height:38px; background:#232830; display:flex; align-items:center; padding:0 12px; font-size:13px; color:#cfd5de;
+       border-bottom:1px solid #3d4552; }
+  .t .x { margin-left:auto; color:#9aa3b0; }
+  .c { padding:20px 24px 8px 24px; }
+  .msg { font-size:16px; line-height:29px; color:#f0f2f5; white-space:pre-line; }
+  .msg .big { font-size:17px; font-weight:700; color:#ffffff; }
+  .btn { margin:14px 22px 18px auto; width:92px; height:32px; background:#0f7fc4; border-radius:4px; color:#fff; font-size:14px;
+         display:flex; align-items:center; justify-content:center; }
+  .box { position:absolute; left:214px; top:92px; width:634px; height:236px; border:3px solid #ffc53d; border-radius:11px;
+         box-shadow:0 0 18px rgba(255,197,61,.55); pointer-events:none; }
+  .note { position:absolute; left:878px; top:120px; width:188px; color:#ffd666; font-size:14px; line-height:23px; }
+  .note b { color:#fff; }
+  .foot { position:absolute; left:0; bottom:0; width:1080px; padding:10px 18px; background:#12151a; border-top:1px solid #262c35;
+          font-size:13px; color:#8d97a6; }
+</style>
+<div class="bg"></div>
+<div class="win">
+  <div class="t">Autodesk Fusion<span class="x">✕</span></div>
+  <div class="c">
+    <div class="msg"><span class="big">螺旋桨建模完成!</span>
+直径300mm / 2叶 / 螺距210.0mm
+实体数: 1
+输出: Propeller_D300_P210_2B.*</div>
+  </div>
+  <div class="btn">确定</div>
+</div>
+<div class="box"></div>
+<div class="note"><b>看到这个框就成功了</b>：<br>点「确定」关掉即可。<br>此时新文档已生成，<br>.f3d / .step / .stl 已写到<br>OUT_DIR 目录。</div>
+<div class="foot">示意图：弹窗文字取自脚本实际输出（以当前 propeller_params.csv 的 D=300 / P=210 / 2 叶为例），窗口样式因平台略有差异。</div>
+</html>

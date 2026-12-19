@@ -1,0 +1,51 @@
+<!doctype html>
+<html><meta charset="utf-8">
+<style>
+  * { box-sizing:border-box; }
+  body { margin:0; width:1080px; height:735px; background:#0f1216; font-family:"Microsoft YaHei","Segoe UI",sans-serif; }
+  .shot { position:relative; width:1080px; height:687px; overflow:hidden; }
+  .shot > img { display:block; width:1080px; }
+  .box { position:absolute; border:3px solid #ffc53d; border-radius:7px;
+         box-shadow:0 0 0 2px rgba(0,0,0,.55), 0 0 16px rgba(255,197,61,.6); }
+  .badge { position:absolute; width:24px; height:24px; border-radius:50%; background:#ffc53d; color:#1a1a1a;
+           font-weight:700; font-size:14px; line-height:24px; text-align:center; z-index:9;
+           box-shadow:0 0 0 2px #0f1216, 0 2px 8px rgba(0,0,0,.6); }
+  .menu { position:absolute; left:228px; top:61px; width:252px; background:#262c35; border:1px solid #5a6373;
+          border-radius:6px; padding:5px 0; box-shadow:0 12px 34px rgba(0,0,0,.7); z-index:6; }
+  .item { height:38px; display:flex; align-items:center; padding:0 14px; font-size:14px; color:#dfe4ea; gap:9px; }
+  .item .ci { width:20px; height:20px; border-radius:4px; background:#3a4350; display:flex; align-items:center;
+              justify-content:center; font-size:12px; color:#9fd4ff; flex:0 0 20px; }
+  .item.dim { color:#7d8794; }
+  .item.dim .ci { color:#7d8794; }
+  .item.sel { background:#1d4e74; border-left:4px solid #3aa9ff; padding-left:10px; color:#fff; font-weight:700; }
+  .item.sel .ci { background:#2a6ea1; color:#fff; }
+  .divider { height:1px; background:#3d4450; margin:4px 10px; }
+  .card { position:absolute; left:648px; top:92px; width:340px; background:#171b21; border:1px solid #ffc53d;
+          border-radius:9px; padding:12px 16px 13px 16px; z-index:6; box-shadow:0 10px 26px rgba(0,0,0,.6); }
+  .card h4 { margin:0 0 6px 0; font-size:15px; color:#ffc53d; }
+  .card p { margin:5px 0; font-size:14px; line-height:22px; color:#e6e9ee; }
+  .card .warn { color:#ffb3b3; }
+  b.k { color:#ffd666; }
+  .foot { height:48px; padding:12px 18px; background:#171b21; border-top:1px solid #262c35; font-size:13px; color:#8d97a6; }
+</style>
+<div class="shot">
+  <img src="../../images/dlg_view2.png">
+  <!-- ① + 按钮 -->
+  <div class="box" style="left:226px; top:28px; width:38px; height:30px;"></div>
+  <div class="badge" style="left:270px; top:30px;">1</div>
+  <!-- 合成的 + 下拉菜单 -->
+  <div class="menu">
+    <div class="item dim"><span class="ci">＋</span>新建脚本</div>
+    <div class="item dim"><span class="ci">＋</span>新建附加模块</div>
+    <div class="divider"></div>
+    <div class="item sel"><span class="ci">▸</span>从设备添加脚本…</div>
+    <div class="item"><span class="ci">▸</span>从设备添加附加模块…</div>
+  </div>
+  <div class="card">
+    <h4>加号「+」→ 从设备添加脚本…</h4>
+    <p>截图里<span class="warn">蓝色高亮</span>是合成示意，实际鼠标悬停时才亮。带「从设备添加」字样的那一项就是入口（不同版本措辞略有差异）。</p>
+    <p>点完会弹出系统的<b class="k">文件夹选择窗口</b> → 下一步。</p>
+  </div>
+</div>
+<div class="foot">图示：对话框主体为实际界面截图（列表是 Fusion 自带脚本），左上角展开的下拉菜单与右侧说明为合成示意。</div>
+</html>

@@ -1,0 +1,11 @@
+{
+	"autodeskProduct":	"Fusion",
+	"type":	"script",
+	"author":	"",
+	"description":	{
+		"":	"固定翼无人机螺旋桨参数化建模: 直径254mm / 2叶 / 几何螺距177.8mm (P/D=0.7)"
+	},
+	"version":	"1.0.0",
+	"supportedOS":	"windows|mac",
+	"editEnabled":	true
+}

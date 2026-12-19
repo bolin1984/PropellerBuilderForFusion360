@@ -1,0 +1,69 @@
+<!doctype html>
+<html><meta charset="utf-8">
+<style>
+  * { box-sizing:border-box; }
+  body { margin:0; width:1080px; height:470px; background:#262b33; font-family:"Microsoft YaHei","Segoe UI",sans-serif;
+         color:#dfe4ea; position:relative; overflow:hidden; }
+  /* ---- 顶部选项卡（示意图） ---- */
+  .tabs { display:flex; align-items:flex-end; gap:30px; padding:0 0 0 150px; height:44px; background:#2f343c; }
+  .tab { font-size:15px; color:#b8c0cc; padding:0 2px 8px 2px; border-bottom:3px solid transparent; }
+  .tab.on { color:#ffffff; font-weight:700; border-bottom-color:#ffffff; }
+  /* ---- 功能区 ---- */
+  .ribbon { display:flex; align-items:flex-start; gap:6px; padding:12px 0 0 150px; height:104px; background:#2f343c; border-bottom:1px solid #1d2127; position:relative; }
+  .btn { width:78px; text-align:center; font-size:14px; color:#cfd5de; }
+  .btn .ico { width:38px; height:38px; margin:0 auto 6px auto; border-radius:5px; background:#3b424d; display:flex;
+              align-items:center; justify-content:center; font-size:18px; }
+  .btn.fade { opacity:.28; }
+  .btn.act { position:relative; }
+  .btn.act .ico { background:linear-gradient(145deg,#6f7a8a,#3f4650); box-shadow:0 0 0 2px #ffc53d, 0 0 14px rgba(255,197,61,.55); }
+  .btn.act .lb { color:#fff; font-weight:700; }
+  /* ---- 下拉菜单 ---- */
+  .menu { position:absolute; left:388px; top:150px; width:318px; background:#232830; border:1px solid #4a5260;
+          border-radius:7px; padding:6px 0; box-shadow:0 12px 34px rgba(0,0,0,.65); z-index:5; }
+  .menu:before { content:""; position:absolute; top:-7px; left:56px; width:12px; height:12px; background:#232830;
+                 border-left:1px solid #4a5260; border-top:1px solid #4a5260; transform:rotate(45deg); }
+  .item { display:flex; align-items:center; gap:12px; height:46px; padding:0 16px; font-size:16px; color:#dfe4ea; }
+  .item .ci { width:26px; height:26px; border-radius:5px; background:#3a4350; display:flex; align-items:center;
+              justify-content:center; font-size:14px; color:#9fd4ff; flex:0 0 26px; }
+  .item.sel { background:#1d4e74; border-left:4px solid #3aa9ff; padding-left:12px; color:#fff; font-weight:700; }
+  .item.sel .ci { background:#2a6ea1; color:#fff; }
+  .item.dim { color:#7d8794; }
+  .divider { height:1px; background:#3a404b; margin:5px 12px; }
+  /* ---- 标注 ---- */
+  .pointer { position:absolute; left:722px; top:196px; display:flex; align-items:center; gap:10px; z-index:6; }
+  .pointer .txt { font-size:17px; color:#ffc53d; font-weight:700; background:#171b21; border:1px solid #ffc53d;
+                  border-radius:6px; padding:5px 12px; box-shadow:0 4px 14px rgba(0,0,0,.5); }
+  .arrow { width:0; height:0; border-top:11px solid transparent; border-bottom:11px solid transparent;
+           border-right:18px solid #ffc53d; filter:drop-shadow(0 0 4px rgba(0,0,0,.7)); }
+  .badge { position:absolute; left:356px; top:166px; width:24px; height:24px; border-radius:50%; background:#ffc53d;
+           color:#1a1a1a; font-weight:700; font-size:14px; line-height:24px; text-align:center; z-index:7;
+           box-shadow:0 0 0 2px #232830; }
+  .foot { position:absolute; left:0; bottom:0; width:1080px; padding:10px 18px; background:#171b21; border-top:1px solid #262c35;
+          font-size:13px; color:#8d97a6; }
+</style>
+
+<div class="tabs">
+  <div class="tab">实体</div><div class="tab">曲面</div><div class="tab">网格</div><div class="tab">钣金</div>
+  <div class="tab">塑料</div><div class="tab">管理</div><div class="tab on">实用程序</div>
+  <div class="tab">基于模型的定义</div><div class="tab">自动化</div>
+</div>
+<div class="ribbon">
+  <div class="btn fade"><div class="ico">▤</div>生成</div>
+  <div class="btn fade"><div class="ico">▥</div>排料</div>
+  <div class="btn"><div class="ico">🧩</div>附加模块 ▾</div>
+  <div class="btn act"><div class="ico">🚦</div><div class="lb">实用程序 ▾</div></div>
+  <div class="btn fade"><div class="ico">✓</div>检验</div>
+  <div class="btn fade"><div class="ico">⬚</div>选择</div>
+</div>
+
+<div class="menu">
+  <div class="item sel"><span class="ci">≡</span><span>脚本和附加模块</span></div>
+  <div class="divider"></div>
+  <div class="item dim"><span class="ci">·</span><span>（其余菜单项略）</span></div>
+</div>
+
+<div class="badge">3</div>
+<div class="pointer"><div class="txt">点这一项</div><div class="arrow"></div></div>
+
+<div class="foot">示意图：展现「实用程序 ▾」展开后的样子，实际外观/菜单文字以你本机 Fusion 版本为准，认准「脚本和附加模块」。</div>
+</html>

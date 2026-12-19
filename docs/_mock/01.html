@@ -1,0 +1,36 @@
+<!doctype html>
+<html><meta charset="utf-8">
+<style>
+  * { box-sizing: border-box; }
+  body { margin:0; width:1080px; background:#171b21; font-family:"Microsoft YaHei","Segoe UI",sans-serif; }
+  .shot { position:relative; width:1080px; height:385px; overflow:hidden; }
+  .shot img { display:block; width:1080px; }
+  .box { position:absolute; border:3px solid #ffc53d; border-radius:7px;
+         box-shadow:0 0 0 2px rgba(0,0,0,.55), 0 0 16px rgba(255,197,61,.6); }
+  .badge { position:absolute; width:24px; height:24px; border-radius:50%; background:#ffc53d;
+           color:#1a1a1a; font-weight:700; font-size:14px; line-height:24px; text-align:center;
+           box-shadow:0 0 0 2px #0f1216, 0 2px 8px rgba(0,0,0,.6); }
+  .legend { padding:14px 18px 16px 18px; background:#171b21; border-top:1px solid #262c35; }
+  .row { display:flex; align-items:flex-start; gap:10px; margin:8px 0; color:#e6e9ee; font-size:16px; line-height:24px; }
+  .chip { flex:0 0 24px; width:24px; height:24px; border-radius:50%; background:#ffc53d; color:#1a1a1a;
+          font-weight:700; font-size:14px; line-height:24px; text-align:center; margin-top:0; }
+  b { color:#ffd666; font-weight:600; }
+  .k { display:inline-block; padding:0 6px; border:1px solid #4a5260; border-radius:4px; background:#222831;
+       color:#fff; font-size:14px; line-height:20px; }
+  .muted { color:#8d97a6; font-size:13px; margin-top:6px; padding-left:34px; }
+</style>
+<div class="shot">
+  <img src="../../images/s_addin_top.png">
+  <!-- ① 实用程序 选项卡 -->
+  <div class="box" style="left:503px; top:56px; width:106px; height:33px;"></div>
+  <div class="badge" style="left:494px; top:36px;">1</div>
+  <!-- ② 实用程序 下拉按钮 -->
+  <div class="box" style="left:325px; top:80px; width:66px; height:60px;"></div>
+  <div class="badge" style="left:396px; top:136px;">2</div>
+</div>
+<div class="legend">
+  <div class="row"><span class="chip">1</span><span>顶部选项卡切到 <b>「实用程序」</b>（截图里已选中，下方有高亮下划线）</span></div>
+  <div class="row"><span class="chip">2</span><span>在功能区点 <b>「实用程序 ▾」</b>（红绿按钮图标）→ 下拉菜单里选 <b>「脚本和附加模块」</b></span></div>
+  <div class="muted">注：功能区左边的「附加模块 ▾」下拉里也能进「脚本和附加模块」，两个入口等价。</div>
+</div>
+</html>
